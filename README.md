@@ -76,6 +76,59 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 - **Skipped logo** - The "Codemasters presents" screen at start is skipped (the Dolby and Codemasters videos still play).
 - **Boot splash** - Not in the Linux build yet.
 
+## Gameplay settings (`settings.toml`)
+
+`settings.toml` lives beside the executable (`out/linux/settings.toml` when building, or next to `cmr2005` in a
+release). The overlay (F1) writes it, but it can also be edited by hand; missing keys keep their defaults, so a short
+file is enough. Changes apply at the next start.
+
+An example for a low-end laptop or an integrated GPU (what the test machine uses):
+
+```toml
+display_mode = 'windowed'    # 'fullscreen', 'borderless' or 'windowed'
+width = 0                    # 0: the desktop's size
+height = 0
+vsync = true                 # the display paces the picture
+fps_cap = 60                 # 0 unlimited, 1 just under the refresh rate; ignored at or above it when vsync is on
+render_percent = 50          # percent of the output height: 50, 67, 75, 100, 125, 150 or 200
+anisotropic_filtering = 0    # 0: as the game asks; otherwise 2, 4, 8 or 16
+brightness = 100             # 50 to 150
+gamma = 100                  # 50 to 150
+show_fps = 1                 # 0 off, 1 frames a second, 2 with the frame time
+menu_hint = 1                # the reminder of how to open the menu after start
+```
+
+A desktop that can render at full resolution:
+
+```toml
+display_mode = 'fullscreen'
+width = 1920
+height = 1080
+vsync = true
+fps_cap = 0                  # unlimited, let v-sync pace
+render_percent = 100
+anisotropic_filtering = 16
+brightness = 110
+gamma = 105
+show_fps = 2
+```
+
+The stereo mix and co-op host:
+
+```toml
+audio_effects = 1            # the game's own DSP effects; 0 uses the hand-written stand-ins
+mix_dialogue = 100           # percent of the default level, one per channel
+mix_front = 100
+mix_centre = 100
+mix_back = 100
+mix_sub = 100
+mix_sub_hz = 0               # where the sub channel's low pass starts, 0 keeps its whole range
+join_ip = ''                 # system link: a host beyond the LAN the search also asks
+```
+
+Keys that have no effect in the Vulkan renderer yet: `anti_aliasing`, `sharp_2d`, `custom_textures`, `dump_textures`,
+`dump_2d_only` and `texture_dump_format`.
+
 ## System Requirements
 
 ### Minimum
