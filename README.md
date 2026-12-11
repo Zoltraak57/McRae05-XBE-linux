@@ -82,6 +82,12 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 release). The overlay (F1) writes it, but it can also be edited by hand; missing keys keep their defaults, so a short
 file is enough. Changes apply at the next start.
 
+The overlay's **DISPLAY** and **GRAPHICS** tabs, which is where these settings are changed in the game:
+
+![The settings overlay, DISPLAY tab](docs/images/settings-display.png)
+
+![The settings overlay, GRAPHICS tab](docs/images/settings-graphics.png)
+
 An example for a low-end laptop or an integrated GPU (what the test machine uses):
 
 ```toml
